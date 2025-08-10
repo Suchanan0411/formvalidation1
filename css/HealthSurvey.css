@@ -1,0 +1,89 @@
+
+  body {
+    font-family: 'Prompt', sans-serif;
+    background: linear-gradient(135deg, #c6f7e2, #e4f0fa);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .survey-card {
+    background: #fff;
+    border-radius: 25px;
+    padding: 40px 35px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    transition: box-shadow 0.3s ease;
+  }
+  .survey-card:hover {
+    box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+  }
+  h2 {
+    color: #217a6a;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 0.06em;
+  }
+  label.form-label {
+    font-weight: 600;
+    color: #217a6a;
+  }
+  .form-control, .form-check-label {
+    font-size: 1rem;
+  }
+  .form-control {
+    border-radius: 10px;
+    border: 1.8px solid #a0d9c4;
+    transition: border-color 0.3s ease;
+  }
+  .form-control:focus {
+    border-color: #4dbd99;
+    box-shadow: 0 0 8px #7dd3b0;
+  }
+  .form-check-input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    border: 1.6px solid #a0d9c4;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  .form-check-input:checked {
+    background-color: #4dbd99;
+    border-color: #4dbd99;
+  }
+  .btn-primary {
+    background-color: #217a6a;
+    border: none;
+    font-weight: 600;
+    padding: 12px 0;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    transition: background-color 0.3s ease;
+  }
+  .btn-primary:hover {
+    background-color: #1a5d4a;
+  }
+  .error {
+    color: #e55353;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    min-height: 18px;
+    font-weight: 500;
+  }
+  #diseaseList input.form-control {
+    border-color: #a0d9c4;
+  }
+  #addDiseaseBtn {
+    background-color: #6c757d;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 6px 14px;
+  }
+  #addDiseaseBtn:hover {
+    background-color: #545b62;
+  }

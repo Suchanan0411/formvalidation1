@@ -1,0 +1,74 @@
+
+  body {
+    font-family: 'Prompt', sans-serif;
+    background: #f7f9fc;
+    padding: 20px;
+  }
+  .container {
+    max-width: 900px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgb(0 0 0 / 0.1);
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #009688;
+    padding-bottom: 10px;
+  }
+  .logo {
+    width: 90px;
+    height: auto;
+  }
+  h1 {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #00796b;
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+
+ 
+  @media (max-width: 576px) {
+    .header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .logo {
+      width: 70px;
+      margin-bottom: 0;
+    }
+    h1 {
+      font-size: 1.4rem;
+      white-space: normal;
+    }
+
+    .mb-3.row > label,
+    .mb-3.row > div {
+      flex: 100% !important;
+      max-width: 100% !important;
+    }
+    .mb-3.row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 1rem;
+    }
+    input.form-control,
+    select.form-select,
+    textarea.form-control {
+      font-size: 1rem;
+    }
+
+    button.btn {
+      font-size: 1.1rem;
+      padding: 12px;
+    }
+  }

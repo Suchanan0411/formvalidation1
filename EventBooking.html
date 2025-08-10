@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ฟอร์มจองตั๋วกิจกรรม</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"  />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700&display=swap"  />
+<link rel="stylesheet" href="css/EvenBooking.css">
+
+</head>
+<body>
+
+<div class="booking-card">
+  <h2>🎟 จองตั๋วกิจกรรม</h2>
+  <form id="bookingForm" novalidate>
+    <div class="mb-3">
+      <label class="form-label" for="fullname">ชื่อ-นามสกุล</label>
+      <input type="text" class="form-control" id="fullname" placeholder="เช่น สมชาย ใจดี" />
+      <div class="error" id="nameError"></div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="phone">เบอร์โทรศัพท์</label>
+      <input type="text" class="form-control" id="phone" placeholder="0xxxxxxxxx" />
+      <div class="error" id="phoneError"></div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="ticketType">ประเภทตั๋ว</label>
+      <select class="form-select" id="ticketType">
+        <option value="">-- เลือกประเภทตั๋ว --</option>
+        <option value="ปกติ">ปกติ</option>
+        <option value="VIP">VIP</option>
+        <option value="Premium">Premium</option>
+      </select>
+      <div class="error" id="typeError"></div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="ticketCount">จำนวนตั๋ว</label>
+      <input type="number" class="form-control" id="ticketCount" placeholder="1-5" />
+      <div id="ticketCondition" class="form-text text-muted">
+        จำนวนตั๋ว: อย่างน้อย 1 และไม่เกิน 5<br />
+        ถ้าเลือกประเภท <b>VIP</b> หรือ <b>Premium</b> → จองได้ไม่เกิน 2 ใบ
+      </div>
+      <div class="error" id="countError"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">✅ จองตั๋ว</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  const ticketTypeSelect = document.getElementById("ticketType");
+  const ticketConditionText = document.getElementById("ticketCondition");
+
+  ticketTypeSelect.addEventListener("change", () => {
+    if (ticketTypeSelect.value === "VIP" || ticketTypeSelect.value === "Premium") {
+      ticketConditionText.classList.remove("text-muted");
+      ticketConditionText.classList.add("text-danger", "fw-bold");
+    } else {
+      ticketConditionText.classList.add("text-muted");
+      ticketConditionText.classList.remove("text-danger", "fw-bold");
+    }
+  });
+
+  document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+    let fullname = document.getElementById("fullname").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let type = document.getElementById("ticketType").value;
+    let count = parseInt(document.getElementById("ticketCount").value);
+    let isValid = true;
+
+    // ชื่อ-นามสกุลต้องมีอย่างน้อย 2 คำ
+    if (fullname.split(" ").filter(w => w.length > 0).length < 2) {
+      document.getElementById("nameError").textContent = "กรุณากรอกชื่อและนามสกุลอย่างน้อย 2 คำ";
+      isValid = false;
+    }
+
+    // เบอร์โทร 10 หลักขึ้นต้น 0
+    if (!/^0\d{9}$/.test(phone)) {
+      document.getElementById("phoneError").textContent = "กรุณากรอกเบอร์โทรศัพท์ที่ถูกต้อง (10 หลัก เริ่มด้วย 0)";
+      isValid = false;
+    }
+
+    if (!type) {
+      document.getElementById("typeError").textContent = "กรุณาเลือกประเภทตั๋ว";
+      isValid = false;
+    }
+
+    if (isNaN(count) || count < 1 || count > 5) {
+      document.getElementById("countError").textContent = "จำนวนตั๋วต้องระหว่าง 1 ถึง 5";
+      isValid = false;
+    }
+
+    if ((type === "VIP" || type === "Premium") && count > 2) {
+      document.getElementById("countError").textContent = "VIP/Premium จองได้ไม่เกิน 2 ใบ";
+      isValid = false;
+    }
+
+    if (isValid) {
+      Swal.fire({
+        icon: 'success',
+        title: 'จองตั๋วสำเร็จ 🎉',
+        html: `คุณได้จองตั๋ว <b>${count}</b> ใบ<br>ประเภท: <b>${type}</b>`,
+        confirmButtonColor: '#009688',
+        confirmButtonText: 'ตกลง'
+      });
+      this.reset();
+      ticketConditionText.classList.add("text-muted");
+      ticketConditionText.classList.remove("text-danger", "fw-bold");
+    }
+  });
+</script>
+
+</body>
+</html>

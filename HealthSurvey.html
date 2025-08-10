@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>ฟอร์มสอบถามสุขภาพ (มีโรคประจำตัวหลายรายการ)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"  />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap"  />
+<link rel="stylesheet" href="css/HealthSurvey.css" />
+
+</head>
+<body>
+
+<div class="survey-card shadow-sm">
+  <h2>ฟอร์มสอบถามสุขภาพ</h2>
+  <form id="healthForm" novalidate>
+    <div class="mb-4">
+      <label for="age" class="form-label">อายุ (ปี)</label>
+      <input type="number" class="form-control" id="age" min="15" max="60" placeholder="15 - 60 ปี" />
+      <div class="error" id="ageError"></div>
+    </div>
+
+    <fieldset class="mb-4">
+      <legend class="form-label mb-2">เพศ</legend>
+      <div class="form-check form-check-inline">
+        <input type="radio" id="male" name="gender" value="ชาย" class="form-check-input" />
+        <label for="male" class="form-check-label">ชาย</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="radio" id="female" name="gender" value="หญิง" class="form-check-input" />
+        <label for="female" class="form-check-label">หญิง</label>
+      </div>
+      <div class="error" id="genderError"></div>
+    </fieldset>
+
+    <div class="mb-4">
+      <label for="weight" class="form-label">น้ำหนัก (กก.)</label>
+      <input type="number" class="form-control" id="weight" min="1" step="0.1" placeholder="เช่น 60.00" />
+      <div class="error" id="weightError"></div>
+    </div>
+
+    <div class="mb-4">
+      <label for="height" class="form-label">ส่วนสูง (ซม.)</label>
+      <input type="number" class="form-control" id="height" min="1" step="0.1" placeholder="เช่น 165.50" />
+      <div class="error" id="heightError"></div>
+    </div>
+
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input" id="hasDisease" />
+      <label class="form-check-label" for="hasDisease">มีโรคประจำตัว</label>
+    </div>
+
+    <div class="mb-4 d-none" id="diseaseDetailsDiv">
+      <label class="form-label mb-2">กรุณาระบุโรคประจำตัว</label>
+      <div id="diseaseList">
+        <input type="text" class="form-control mb-2 disease-input" placeholder="กรอกโรคประจำตัว" />
+      </div>
+      <button type="button" id="addDiseaseBtn" class="btn btn-secondary">+ เพิ่มโรค</button>
+      <div class="error" id="diseaseDetailsError"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">ส่งแบบสอบถาม</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  const hasDiseaseCheckbox = document.getElementById('hasDisease');
+  const diseaseDetailsDiv = document.getElementById('diseaseDetailsDiv');
+  const diseaseList = document.getElementById('diseaseList');
+  const addDiseaseBtn = document.getElementById('addDiseaseBtn');
+
+  hasDiseaseCheckbox.addEventListener('change', () => {
+    if (hasDiseaseCheckbox.checked) {
+      diseaseDetailsDiv.classList.remove('d-none');
+    } else {
+      diseaseDetailsDiv.classList.add('d-none');
+      diseaseList.innerHTML = '<input type="text" class="form-control mb-2 disease-input" placeholder="กรอกโรคประจำตัว" />';
+      document.getElementById('diseaseDetailsError').textContent = '';
+    }
+  });
+
+  addDiseaseBtn.addEventListener('click', () => {
+    const newInput = document.createElement('input');
+    newInput.type = 'text';
+    newInput.className = 'form-control mb-2 disease-input';
+    newInput.placeholder = 'กรอกโรคประจำตัว';
+    diseaseList.appendChild(newInput);
+  });
+
+  function calculateBMI(weight, height) {
+    return weight / ((height / 100) ** 2);
+  }
+
+  function getBMICategory(bmi) {
+    if (bmi < 18.5) return 'น้ำหนักน้อย';
+    if (bmi < 24.9) return 'ปกติ';
+    if (bmi < 29.9) return 'น้ำหนักเกิน';
+    return 'อ้วน';
+  }
+
+  document.getElementById('healthForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    
+    ['ageError', 'genderError', 'weightError', 'heightError', 'diseaseDetailsError'].forEach(id => {
+      document.getElementById(id).textContent = '';
+    });
+
+    let isValid = true;
+
+    const age = parseInt(document.getElementById('age').value);
+    const genderElems = document.getElementsByName('gender');
+    const weight = parseFloat(document.getElementById('weight').value);
+    const height = parseFloat(document.getElementById('height').value);
+    const hasDisease = hasDiseaseCheckbox.checked;
+    const diseaseInputs = Array.from(document.querySelectorAll('.disease-input'));
+ 
+    if (isNaN(age) || age < 15 || age > 60) {
+      document.getElementById('ageError').textContent = 'กรุณากรอกอายุระหว่าง 15 ถึง 60 ปี';
+      isValid = false;
+    }
+
+    let genderSelected = false;
+    for (const g of genderElems) {
+      if (g.checked) {
+        genderSelected = true;
+        break;
+      }
+    }
+    if (!genderSelected) {
+      document.getElementById('genderError').textContent = 'กรุณาเลือกเพศ';
+      isValid = false;
+    }
+
+    if (isNaN(weight) || weight <= 0) {
+      document.getElementById('weightError').textContent = 'กรุณากรอกน้ำหนักที่เป็นค่าบวก';
+      isValid = false;
+    }
+
+    if (isNaN(height) || height <= 0) {
+      document.getElementById('heightError').textContent = 'กรุณากรอกส่วนสูงที่เป็นค่าบวก';
+      isValid = false;
+    }
+ก
+    if (hasDisease) {
+      const emptyDisease = diseaseInputs.some(input => input.value.trim() === '');
+      if (emptyDisease) {
+        document.getElementById('diseaseDetailsError').textContent = 'กรุณากรอกข้อมูลโรคประจำตัวทุกช่อง';
+        isValid = false;
+      }
+    }
+
+    if (!isValid) return;
+
+    // คำนวณ BMI
+    const bmi = calculateBMI(weight, height);
+    const bmiRounded = bmi.toFixed(2);
+    const bmiCategory = getBMICategory(bmi);
+
+    let swalIcon = 'info';
+    let confirmBtnColor = '#217a6a'; 
+    if (bmiCategory === 'น้ำหนักน้อย') {
+      swalIcon = 'warning';
+      confirmBtnColor = '#f1c40f'; 
+    } else if (bmiCategory === 'ปกติ') {
+      swalIcon = 'success';
+      confirmBtnColor = '#27ae60'; 
+    } else { 
+      swalIcon = 'error';
+      confirmBtnColor = '#e74c3c'; 
+    }
+
+    
+    Swal.fire({
+      icon: swalIcon,
+      title: 'ผลการประเมิน BMI',
+      html: `
+        <p>BMI ของคุณคือ <b>${bmiRounded}</b></p>
+        <p>หมวดหมู่: <b>${bmiCategory}</b></p>
+      `,
+      confirmButtonText: 'ตกลง',
+      confirmButtonColor: confirmBtnColor
+    });
+
+    this.reset();
+    diseaseDetailsDiv.classList.add('d-none');
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ฟอร์มคำร้องขอโอนย้ายสาขาวิชาต่างคณะ</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700&display=swap" />
+    <link rel="stylesheet" href="css/moveabranch.css" />
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <img
+            src="https://upload.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/800px-MJU_LOGO.svg.png"
+            alt="โลโก้มหาวิทยาลัยแม่โจ้"
+            class="logo"
+        />
+        <h1>ฟอร์มคำร้องขอโอนย้ายสาขาวิชาต่างคณะ มหาวิทยาลัยแม่โจ้</h1>
+    </div>
+
+    <form id="transferForm" novalidate>
+        <div class="mb-3 row">
+            <label for="place" class="col-sm-3 col-form-label">เขียนที่</label>
+            <div class="col-sm-9">
+                <input type="text" id="place" class="form-control" placeholder="มหาวิทยาลัยแม่โจ้" value="มหาวิทยาลัยแม่โจ้" readonly />
+            </div>
+        </div>
+
+        <div class="mb-3 row">
+            <label for="date" class="col-sm-3 col-form-label">วันที่</label>
+            <div class="col-sm-3">
+                <input type="number" id="date" class="form-control" min="1" max="31" placeholder="วัน" required />
+                <div class="invalid-feedback">กรุณากรอกวันที่ถูกต้อง (1-31)</div>
+            </div>
+            <div class="col-sm-4">
+                <select id="month" class="form-select" required>
+                    <option value="" selected disabled>เดือน</option>
+                    <option value="มกราคม">มกราคม</option>
+                    <option value="กุมภาพันธ์">กุมภาพันธ์</option>
+                    <option value="มีนาคม">มีนาคม</option>
+                    <option value="เมษายน">เมษายน</option>
+                    <option value="พฤษภาคม">พฤษภาคม</option>
+                    <option value="มิถุนายน">มิถุนายน</option>
+                    <option value="กรกฎาคม">กรกฎาคม</option>
+                    <option value="สิงหาคม">สิงหาคม</option>
+                    <option value="กันยายน">กันยายน</option>
+                    <option value="ตุลาคม">ตุลาคม</option>
+                    <option value="พฤศจิกายน">พฤศจิกายน</option>
+                    <option value="ธันวาคม">ธันวาคม</option>
+                </select>
+                <div class="invalid-feedback">กรุณาเลือกเดือน</div>
+            </div>
+            <div class="col-sm-2">
+                <input type="number" id="year" class="form-control" min="2500" max="2600" placeholder="พ.ศ." required />
+                <div class="invalid-feedback">กรุณากรอกปี พ.ศ. ให้ถูกต้อง</div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="subject" class="form-label">เรื่อง</label>
+            <input type="text" id="subject" class="form-control" value="ขอโอนย้ายสาขาวิชาต่างคณะ" readonly />
+        </div>
+
+        <div class="mb-3 row">
+            <label for="deanNewFaculty" class="col-sm-3 col-form-label">เรียน</label>
+            <div class="col-sm-9">
+                <input
+                    type="text"
+                    id="deanNewFaculty"
+                    class="form-control"
+                    placeholder="คณบดีคณะ (คณะใหม่)"
+                    required
+                />
+                <div class="invalid-feedback">กรุณาระบุคณบดีคณะใหม่</div>
+            </div>
+        </div>
+
+        <hr />
+
+        <h5>ข้อมูลนักศึกษา</h5>
+
+        <div class="mb-3 row">
+            <label for="title" class="col-sm-3 col-form-label">คำนำหน้า</label>
+            <div class="col-sm-3">
+                <select id="title" class="form-select" required>
+                    <option value="" selected disabled>เลือก</option>
+                    <option value="นาย">นาย</option>
+                    <option value="นาง">นาง</option>
+                    <option value="นางสาว">นางสาว</option>
+                </select>
+                <div class="invalid-feedback">กรุณาเลือกคำนำหน้า</div>
+            </div>
+            <label for="fullname" class="col-sm-3 col-form-label">ชื่อ-นามสกุล</label>
+            <div class="col-sm-3">
+                <input
+                    type="text"
+                    id="fullname"
+                    class="form-control"
+                    placeholder="ชื่อ-นามสกุล"
+                    required
+                />
+                <div class="invalid-feedback">กรุณากรอกชื่อ-นามสกุล</div>
+            </div>
+        </div>
+
+        <div class="mb-3 row">
+            <label for="studentID" class="col-sm-3 col-form-label">รหัสนักศึกษา</label>
+            <div class="col-sm-3">
+                <input
+                    type="text"
+                    id="studentID"
+                    class="form-control"
+                    placeholder="รหัสนักศึกษา"
+                    required
+                />
+                <div class="invalid-feedback">กรุณากรอกรหัสนักศึกษา</div>
+            </div>
+
+            <label for="phone" class="col-sm-3 col-form-label">โทรศัพท์มือถือ</label>
+            <div class="col-sm-3">
+                <input
+                    type="tel"
+                    id="phone"
+                    class="form-control"
+                    placeholder="0xxxxxxxxx"
+                    pattern="0[689]\d{8}"
+                    required
+                />
+                <div class="invalid-feedback">กรุณากรอกเบอร์โทรศัพท์มือถือให้ถูกต้อง</div>
+            </div>
+        </div>
+
+        <div class="mb-3 row">
+            <label for="system" class="col-sm-3 col-form-label">หลักสูตร</label>
+            <div class="col-sm-9">
+                <select id="system" class="form-select" required>
+                    <option value="" selected disabled>เลือกหลักสูตร</option>
+                    <option value="4-5 ปี">4 – 5 ปี</option>
+                    <option value="4 ปีเทียบเข้าเรียน (2 ปี)">4 ปีเทียบเข้าเรียน (2 ปี)</option>
+                    <option value="ภาคปกติ">ภาคปกติ</option>
+                    <option value="ภาคสมทบ">ภาคสมทบ</option>
+                </select>
+                <div class="invalid-feedback">กรุณาเลือกระบบการศึกษา</div>
+            </div>
+        </div>
+
+        <div class="mb-3 row">
+            <label for="facultyOld" class="col-sm-3 col-form-label">คณะเดิม</label>
+            <div class="col-sm-9">
+                <select id="facultyOld" class="form-select" required>
+                    <option value="" selected disabled>เลือกคณะเดิม</option>
+                    <option value="คณะผลิตกรรมการเกษตร">คณะผลิตกรรมการเกษตร</option>
+                    <option value="คณะบริหารธุรกิจ">คณะบริหารธุรกิจ</option>
+                    <option value="คณะศิลปศาสตร์">คณะศิลปศาสตร์</option>
+                    <option value="คณะวิทยาศาสตร์">คณะวิทยาศาสตร์</option>
+                    <option value="คณะสารสนเทศและการสื่อสาร">คณะสารสนเทศและการสื่อสาร</option>
+                    <option value="คณะเทคโนโลยีการประมงและทรัพยากรทางน้ำ">คณะเทคโนโลยีการประมงและทรัพยากรทางน้ำ</option>
+                    <option value="คณะสถาปัตยกรรมศาสตร์และการออกแบบสิ่งแวดล้อม">คณะสถาปัตยกรรมศาสตร์และการออกแบบสิ่งแวดล้อม</option>
+                    <option value="คณะวิศวกรรมและอุตสาหกรรมเกษตร">คณะวิศวกรรมและอุตสาหกรรมเกษตร</option>
+                    <option value="คณะพยาบาลศาสตร์">คณะพยาบาลศาสตร์</option>
+                    <option value="คณะสัตวแพทย์ศาสตร์">คณะสัตวแพทย์ศาสตร์</option>
+                    <option value="คณะพัฒนาการท่องเที่ยว">คณะพัฒนาการท่องเที่ยว</option>
+                    <option value="คณะเศรษฐศาสตร์">คณะเศรษฐศาสตร์</option>
+                    <option value="คณะสัตวศาสตร์และเทคโนโลยี">คณะสัตวศาสตร์และเทคโนโลยี</option>
+                    <option value="วิทยาลัยบริหารศาสตร์">วิทยาลัยบริหารศาสตร์</option>
+                    <option value="วิทยาลัยพลังงานทดแทน">วิทยาลัยพลังงานทดแทน</option>
+                    <option value="วิทยาลัยนานาชาติ">วิทยาลัยนานาชาติ</option>
+                </select>
+                <div class="invalid-feedback">กรุณาเลือกคณะเดิม</div>
+            </div>
+        </div>
+
+        <div class="mb-3 row">
+            <label for="majorOld" class="col-sm-3 col-form-label">สาขาวิชาเดิม</label>
+            <div class="col-sm-9">
+                <select id="majorOld" class="form-select" required>
+                    <option value="" selected disabled>เลือกสาขาวิชาเดิม</option>
+                </select>
+                <div class="invalid-feedback">กรุณาเลือกสาขาวิชาเดิม</div>
+            </div>
+        </div>
+
+        <div class="mb-3 row">
+            <label for="facultyNew" class="col-sm-3 col-form-label">คณะใหม่</label>
+            <div class="col-sm-9">
+                <select id="facultyNew" class="form-select" required>
+                    <option value="" selected disabled>เลือกคณะใหม่</option>
+                    <option value="คณะผลิตกรรมการเกษตร">คณะผลิตกรรมการเกษตร</option>
+                    <option value="คณะบริหารธุรกิจ">คณะบริหารธุรกิจ</option>
+                    <option value="คณะศิลปศาสตร์">คณะศิลปศาสตร์</option>
+                    <option value="คณะวิทยาศาสตร์">คณะวิทยาศาสตร์</option>
+                    <option value="คณะสารสนเทศและการสื่อสาร">คณะสารสนเทศและการสื่อสาร</option>
+                    <option value="คณะเทคโนโลยีการประมงและทรัพยากรทางน้ำ">คณะเทคโนโลยีการประมงและทรัพยากรทางน้ำ</option>
+                    <option value="คณะสถาปัตยกรรมศาสตร์และการออกแบบสิ่งแวดล้อม">คณะสถาปัตยกรรมศาสตร์และการออกแบบสิ่งแวดล้อม</option>
+                    <option value="คณะวิศวกรรมและอุตสาหกรรมเกษตร">คณะวิศวกรรมและอุตสาหกรรมเกษตร</option>
+                    <option value="คณะพยาบาลศาสตร์">คณะพยาบาลศาสตร์</option>
+                    <option value="คณะสัตวแพทย์ศาสตร์">คณะสัตวแพทย์ศาสตร์</option>
+                    <option value="คณะพัฒนาการท่องเที่ยว">คณะพัฒนาการท่องเที่ยว</option>
+                    <option value="คณะเศรษฐศาสตร์">คณะเศรษฐศาสตร์</option>
+                    <option value="คณะสัตวศาสตร์และเทคโนโลยี">คณะสัตวศาสตร์และเทคโนโลยี</option>
+                    <option value="วิทยาลัยบริหารศาสตร์">วิทยาลัยบริหารศาสตร์</option>
+                    <option value="วิทยาลัยพลังงานทดแทน">วิทยาลัยพลังงานทดแทน</option>
+                    <option value="วิทยาลัยนานาชาติ">วิทยาลัยนานาชาติ</option>
+                </select>
+                <div class="invalid-feedback">กรุณาเลือกคณะใหม่</div>
+            </div>
+        </div>
+
+        <div class="mb-3 row">
+            <label for="majorNew" class="col-sm-3 col-form-label">สาขาวิชาใหม่</label>
+            <div class="col-sm-9">
+                <select id="majorNew" class="form-select" required>
+                    <option value="" selected disabled>เลือกสาขาวิชาใหม่</option>
+                </select>
+                <div class="invalid-feedback">กรุณาเลือกสาขาวิชาใหม่</div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="reason" class="form-label">เนื่องจาก</label>
+            <textarea
+                id="reason"
+                class="form-control"
+                rows="3"
+                placeholder="กรุณาระบุเหตุผล"
+                required
+            ></textarea>
+            <div class="invalid-feedback">กรุณาระบุเหตุผล</div>
+        </div>
+
+        <hr />
+
+        <h5>คุณสมบัติครบถ้วนในการขอย้ายสาขาวิชา</h5>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="check1" required />
+            <label class="form-check-label" for="check1">
+                หลักสูตร 4 เทียบเข้าเรียน (2 ปี): ได้ศึกษาตามแผนการศึกษาในสาขาวิชาเดิมมาแล้วไม่น้อยกว่า 1 ภาคการศึกษาปกติ
+            </label>
+            <div class="invalid-feedback">กรุณาทำเครื่องหมายในช่องนี้</div>
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="check2" required />
+            <label class="form-check-label" for="check2">
+                มีหน่วยกิตสะสมไม่น้อยกว่า 18 หน่วยกิต และมีแต้มระดับคะแนนเฉลี่ยสะสมไม่น้อยกว่า 2.00
+            </label>
+            <div class="invalid-feedback">กรุณาทำเครื่องหมายในช่องนี้</div>
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="check3" required />
+            <label class="form-check-label" for="check3">
+                หลักสูตร 4 ปี: ได้ศึกษาตามแผนการศึกษาในสาขาวิชาเดิมมาแล้วไม่น้อยกว่า 2 ภาคการศึกษาปกติ
+            </label>
+            <div class="invalid-feedback">กรุณาทำเครื่องหมายในช่องนี้</div>
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="check4" required />
+            <label class="form-check-label" for="check4">
+                มีหน่วยกิตสะสมไม่น้อยกว่า 30 หน่วยกิต และมีแต้มระดับคะแนนเฉลี่ยสะสมไม่น้อยกว่า 2.00
+            </label>
+            <div class="invalid-feedback">กรุณาทำเครื่องหมายในช่องนี้</div>
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="check5" required />
+            <label class="form-check-label" for="check5">
+                ยื่นคำร้องโอนย้ายสาขาภายในคณะก่อนวันที่ .........................................
+            </label>
+            <div class="invalid-feedback">กรุณาทำเครื่องหมายในช่องนี้</div>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">ส่งคำร้องขอโอนย้าย</button>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const departmentData = {
+        "คณะผลิตกรรมการเกษตร": [
+            "พืชสวน หลักสูตร 4 ปี",
+            "การส่งเสริมและการสื่อสารการเกษตร (ภาคพิเศษ : เรียนเสาร์-อาทิตย์ )หลักสูตร 2 ปี",
+            "การส่งเสริมและการสื่อสารการเกษตร หลักสูตร 2 ปี",
+            "การจัดการเกษตรอินทรีย์ หลักสูตร 4 ปี",
+            "เกษตรศาสตร์ (พืชไร่ อารักขาพืช ปฐพีศาสตร์ เกษตรเคมี วิทยาการสมุนไพร ทรัพยากรป่าไม้และการจัดการ เกษตรอินทรีย์) หลักสูตร 4 ปี",
+            "เกษตรศาสตร์ (วิชาเฉพาะด้านเกษตรอินทรีย์) หลักสูตร 2 ปี",
+            "เกษตรศาสตร์ (วิชาเฉพาะด้านพืชไร่) หลักสูตร 2 ปี",
+            "เกษตรศาสตร์ (วิชาเฉพาะด้านวิทยาการสมุนไพร) หลักสูตร 2 ปี"
+        ],
+        "คณะบริหารธุรกิจ": [
+            "นวัตกรรมธุรกิจค้าปลีกสมัยใหม่ หลักสูตร 4 ปี",
+            "นวัตกรรมธุรกิจดิจิทัล หลักสูตร 4 ปี",
+            "นวัตกรรมธุรกิจดิจิทัล หลักสูตร 2 ปี",
+            "บริหารธุรกิจ (วิชาเอกการจัดการ) หลักสูตร 4 ปี",
+            "บริหารธุรกิจ (วิชาเอกการจัดการ) หลักสูตร 2 ปี",
+            "บริหารธุรกิจ (วิชาเอกการบริหารการเงินและการลงทุน) หลักสูตร 4 ปี",
+            "บริหารธุรกิจ (วิชาเอกนวัตกรรมการตลาดและการตลาดดิจิทัล) หลักสูตร 4 ปี",
+            "บริหารธุรกิจ (วิชาเอกนวัตกรรมการตลาดและการตลาดดิจิทัล) หลักสูตร 2 ปี",
+            "บัญชีบัณฑิต หลักสูตร 4 ปี",
+            "บัญชีบัณฑิต หลักสูตร 2 ปี"
+        ],
+        "คณะศิลปศาสตร์": [
+            "นวัตกรรมสังคม หลักสูตร 4 ปี",
+            "นิเทศศาสตร์บูรณาการ หลักสูตร 4 ปี",
+            "ภาษาไทยสำหรับชาวต่างประเทศ (รับเฉพาะนักศึกษาต่างชาติ) หลักสูตร 4 ปี",
+            "ภาษาอังกฤษ หลักสูตร 4 ปี"
+        ],
+        "คณะวิทยาศาสตร์": [
+            "เทคโนโลยีชีวภาพ หลักสูตร 4 ปี",
+            "เคมี หลักสูตร 4 ปี",
+            "ฟิสิกส์ประยุกต์ หลักสูตร 4 ปี",
+            "คณิตศาสตร์ หลักสูตร 4 ปี",
+            "เทคโนโลยีสารสนเทศ หลักสูตร 4 ปี",
+            "นวัตกรรมเคมีอุตสาหกรรม หลักสูตร 4 ปี",
+            "นวัตกรรมวัสดุ หลักสูตร 4 ปี",
+            "วิทยาการคอมพิวเตอร์ หลักสูตร 4 ปี",
+            "วิทยาการการหาภาวะที่เหมาะสมทางอุตสาหกรรม หลักสูตร 4 ปี",
+            "สถิติและการจัดการสารสนเทศ หลักสูตร 4 ปี"
+        ],
+        "คณะสารสนเทศและการสื่อสาร": [
+            "การสื่อสารดิจิทัล (วิชาเอกเทคโนโลยีสื่อเพื่อเศรษฐกิจสร้างสรรค์) หลักสูตร 2 ปี",
+            "การสื่อสารดิจิทัล (วิชาเอกเทคโนโลยีสื่อเพื่อเศรษฐกิจสร้างสรรค์) หลักสูตร 4 ปี",
+            "การสื่อสารดิจิทัล (วิชาเอกสื่อสารดิจิทัลและมัลติเดีย) หลักสูตร 2 ปี",
+            "การสื่อสารดิจิทัล (วิชาเอกสื่อสารดิจิทัลและมัลติเดีย) หลักสูตร 4 ปี",
+            "การสื่อสารดิจิทัล หลักสูตร 4 ปี",
+            "การสื่อสารดิจิทัล หลักสูตร 2 ปี"
+        ],
+        "คณะเทคโนโลยีการประมงและทรัพยากรทางน้ำ": [
+            "การประมงและนวัตกรรมการผลิตสัตว์น้ำ (ภาคพิเศษ เรียนเสาร์-อาทิตย์ / เรียนออนไลน์) หลักสูตร 2 ปี",
+            "การประมงและนวัตกรรมการผลิตสัตว์น้ำ หลักสูตร 2 ปี",
+            "การประมงและนวัตกรรมการผลิตวัตว์น้ำ หลักสูตร 4 ปี",
+            "นวัตกรรมการจัดการธุรกิจประมง หลักสูตร 4 ปี"
+        ],
+        "คณะสถาปัตยกรรมศาสตร์และการออกแบบสิ่งแวดล้อม": [
+            "เทคโนโลนีภูมิทัศน์ หลักสูตร 4 ปี",
+            "เทคโนโลยีภูมิทัศน์ หลักสูตร 4 ปี",
+            "ภูมิสถาปัตยกรรม หลักสูตร 5 ปี",
+            "สถาปัตยกรรม หลักสูตร 5 ปี"
+        ],
+        "คณะวิศวกรรมและอุตสาหกรรมเกษตร": [
+            "เทคโนโลยียางและพอลิเมอร์ หลักสูตร 4 ปี",
+            "เทคโนโลยีหลังการเก็บเกี่ยว หลักสูตร 4 ปี",
+            "วิทยาศาสตร์และเทคโนโลยีการอาหาร หลักสูตร 4 ปี",
+            "วิศวกรรมเกษตร หลักสูตร 4 ปี",
+            "วิศวกรรมอาหาร หลักสูตร 4 ปี"
+        ],
+        "คณะพยาบาลศาสตร์": [
+            "พยาบาลศาสตร์ หลักสูตร 4 ปี"
+        ],
+        "คณะสัตวแพทย์ศาสตร์": [
+            "เทคนิคการสัตวแพทย์และการพยาบาลวัตว์ หลักสูตร 4 ปี"
+        ],
+        "คณะพัฒนาการท่องเที่ยว": [
+            "การจัดการธุรกิจท่องเที่ยวและบริการ หลักสูตร 4 ปี",
+            "พัฒนาการท่องเที่ยว หลักสูตร 4 ปี",
+            "พัฒนาการท่องเที่ยว หลักสูตร 2 ปี"
+        ],
+        "คณะเศรษฐศาสตร์": [
+            "เศรษฐศาสตร์ หลักสูตร 4 ปี",
+            "เศรษฐศาสตร์เกษตรและสิ่งแวดล้อม หลักสูตร 4 ปี",
+            "เศรษฐศาสตร์ดิจิทัลและการสหกรณ์ หลักสูตร 2 ปี",
+            "เศรษฐศาสตร์ดิจิทัลและการสหกรณ์ หลักสูตร 4 ปี",
+            "เศรษฐศาสตร์ระหว่างประเทศ หลักสูตร 4 ปี"
+        ],
+        "คณะสัตวศาสตร์และเทคโนโลยี": [
+            "เกษตรอัจฉริยะ (ภาคพิเศษ เรียนเสาร์-อาทิตย์) หลักสูตร 2 ปี",
+            "สัตวศาสตร์ (วิชาเอกการผลิตสุกร) หลักสูตร 2 ปี",
+            "สัตวศาสตร์ (วิชาเอกการผลิตโคเนื้อ) หลักสูตร 2 ปี",
+            "สัตวศาสตร์ (วิชาเอกสัตว์ปีก) หลักสูตร 2 ปี",
+            "สัตวศาสตร์ หลักสูตร 4 ปี"
+        ],
+        "วิทยาลัยบริหารศาสตร์": [
+            "รัฐประศาสนศาสตร์ หลักสูตร 4 ปี",
+            "รัฐศาสตร์ หลักสูตร 4 ปี"
+        ],
+        "วิทยาลัยพลังงานทดแทน": [
+            "วิศวกรรมการอนุรักษ์พลังงาน หลักสูตร 2 ปี",
+            "วิศวกรรมพลังงาน (วิชาเอกวิศวกรรมนวัตกรรมการจัดการพลังงาน) หลักสูตร 4 ปี",
+            "วิศวกรรมพลังงาน (วิชาเอกวิศวกรรมพลังงานทดแทน) หลักสูตร 4 ปี",
+            "วิศวกรรมฟาร์มอัจฉริยะและนวัตกรรมการเกษตร (วิชาเอกวิศวกรรมนวัตกรรมการเกษตร) หลักสูตร 2 ปี",
+            "วิศวกรรมฟาร์มอัจฉริยะและนวัตกรรมการเกษตร (วิชาเอกวิศวกรรมฟาร์มอัจฉริยะ และวิชาเอกวิศวกรรมนวัตกรรมเกษตร) ภาคพิเศษ เรียนเสาร์-อาทิตย์ หลักสูตร 2 ปี",
+            "วิศวกรรมฟาร์มอัจฉริยะและนวัตกรรมการเกษตร (วิชาเอกวิศวกรรมฟาร์มอัจฉริยะ และวิชาเอกวิศวกรรมนวัตกรรมเกษตร)  หลักสูตร 2 ปี",
+            "วิศวกรรมฟาร์มอัจฉริยะและนวัตกรรมการเกษตร (วิชาเอกวิศวกรรมฟาร์มอัจฉริยะ) หลักสูตร 2 ปี"
+        ],
+        "วิทยาลัยนานาชาติ": [
+            "โครงการความร่วมมือด้านการศึกษากับต่างประเทศ หลักสูตร Educational Cooperation Program หลักสูตร 4 ปี"
+        ]
+    };
+
+    function updateDepartmentOptions(facultySelectId, departmentSelectId) {
+        const facultySelect = document.getElementById(facultySelectId);
+        const departmentSelect = document.getElementById(departmentSelectId);
+
+        facultySelect.addEventListener("change", () => {
+            const faculty = facultySelect.value;
+            departmentSelect.innerHTML =
+                '<option value="" selected disabled>เลือกสาขาวิชา</option>';
+            if (departmentData[faculty]) {
+                departmentData[faculty].forEach((dept) => {
+                    const option = document.createElement("option");
+                    option.value = dept;
+                    option.textContent = dept;
+                    departmentSelect.appendChild(option);
+                });
+            }
+        });
+    }
+
+    updateDepartmentOptions("facultyOld", "majorOld");
+    updateDepartmentOptions("facultyNew", "majorNew");
+
+    (() => {
+        "use strict";
+
+        const form = document.getElementById("transferForm");
+        const dateInput = document.getElementById("date");
+        const monthSelect = document.getElementById("month");
+        const yearInput = document.getElementById("year");
+
+        
+        form.querySelectorAll("input, select, textarea").forEach((input) => {
+            input.addEventListener("input", () => {
+                if (input.checkValidity()) {
+                    input.classList.remove("is-invalid");
+                }
+            });
+            input.addEventListener("change", () => {
+                if (input.checkValidity()) {
+                    input.classList.remove("is-invalid");
+                }
+            });
+        });
+
+        
+        form.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                if (checkbox.checked) {
+                    checkbox.classList.remove("is-invalid");
+                }
+            });
+        });
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            let valid = true;
+
+            
+            if (!form.checkValidity()) {
+                valid = false;
+                form.classList.add("was-validated"); 
+            } else {
+                form.classList.remove("was-validated");
+            }
+            
+            
+            const day = +dateInput.value;
+            const month = monthSelect.value;
+            const year = +yearInput.value;
+
+            
+            if (day < 1 || day > 31 || isNaN(day)) {
+                valid = false;
+                dateInput.classList.add("is-invalid");
+            } else {
+                dateInput.classList.remove("is-invalid");
+            }
+            
+            if (!month) {
+                valid = false;
+                monthSelect.classList.add("is-invalid");
+            } else {
+                monthSelect.classList.remove("is-invalid");
+            }
+            
+            if (year < 2500 || year > 2600 || isNaN(year)) {
+                valid = false;
+                yearInput.classList.add("is-invalid");
+            } else {
+                yearInput.classList.remove("is-invalid");
+            }
+
+            
+            const checkboxes = form.querySelectorAll('input[type="checkbox"]');
+            let isAnyCheckboxChecked = false;
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    isAnyCheckboxChecked = true;
+                }
+            });
+
+            if (!isAnyCheckboxChecked) {
+                valid = false;
+                checkboxes.forEach(checkbox => {
+                    checkbox.classList.add('is-invalid');
+                });
+            } else {
+                checkboxes.forEach(checkbox => {
+                    checkbox.classList.remove('is-invalid');
+                });
+            }
+            
+            if (valid) {
+                alert("ส่งคำร้องสำเร็จ!");
+                form.reset();
+                
+                document.getElementById("majorOld").innerHTML =
+                    '<option value="" selected disabled>เลือกสาขาวิชาเดิม</option>';
+                document.getElementById("majorNew").innerHTML =
+                    '<option value="" selected disabled>เลือกสาขาวิชาใหม่</option>';
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>
